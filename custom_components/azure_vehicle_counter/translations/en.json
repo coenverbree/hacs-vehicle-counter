@@ -1,0 +1,65 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Azure AI Vision Vehicle Counter",
+        "description": "Connect to an Azure AI Vision resource and choose the image source to analyse.",
+        "data": {
+          "name": "Name",
+          "azure_endpoint": "Azure endpoint",
+          "azure_key": "Azure key",
+          "image_source_type": "Image source",
+          "image_file_path": "Image file path",
+          "camera_entity": "Camera entity",
+          "scan_interval": "Scan interval",
+          "confidence_threshold": "Confidence threshold"
+        },
+        "data_description": {
+          "azure_endpoint": "For example https://<resource>.cognitiveservices.azure.com",
+          "image_file_path": "Required when the image source is a file, e.g. /config/www/snapshot.jpg",
+          "camera_entity": "Required when the image source is a camera entity"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "The endpoint must start with http:// or https://",
+      "invalid_key": "The Azure key cannot be empty",
+      "file_path_required": "An image file path is required for the file source",
+      "camera_entity_required": "A camera entity is required for the camera source"
+    },
+    "abort": {
+      "already_configured": "This image source is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Vehicle Counter options",
+        "data": {
+          "scan_interval": "Scan interval",
+          "confidence_threshold": "Confidence threshold"
+        }
+      }
+    }
+  },
+  "selector": {
+    "image_source_type": {
+      "options": {
+        "file": "File",
+        "camera_entity": "Camera entity"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total_vehicles": { "name": "Total vehicles" },
+      "cars": { "name": "Cars" },
+      "trucks": { "name": "Trucks" },
+      "buses": { "name": "Buses" },
+      "motorcycles": { "name": "Motorcycles" },
+      "bicycles": { "name": "Bicycles" },
+      "vans": { "name": "Vans" },
+      "persons": { "name": "Persons" }
+    }
+  }
+}
