@@ -35,11 +35,23 @@
     "step": {
       "init": {
         "title": "Vehicle Counter options",
+        "description": "Change the image source and detection settings.",
         "data": {
+          "image_source_type": "Image source",
+          "image_file_path": "Image file path",
+          "camera_entity": "Camera entity",
           "scan_interval": "Scan interval",
           "confidence_threshold": "Confidence threshold"
+        },
+        "data_description": {
+          "image_file_path": "Required when the image source is a file, e.g. /config/www/snapshot.jpg",
+          "camera_entity": "Required when the image source is a camera entity"
         }
       }
+    },
+    "error": {
+      "file_path_required": "An image file path is required for the file source",
+      "camera_entity_required": "A camera entity is required for the camera source"
     }
   },
   "selector": {
@@ -52,14 +64,30 @@
   },
   "entity": {
     "sensor": {
-      "total_vehicles": { "name": "Total vehicles" },
-      "cars": { "name": "Cars" },
-      "trucks": { "name": "Trucks" },
-      "buses": { "name": "Buses" },
-      "motorcycles": { "name": "Motorcycles" },
-      "bicycles": { "name": "Bicycles" },
-      "vans": { "name": "Vans" },
-      "persons": { "name": "Persons" }
+      "total_vehicles": {
+        "name": "Total vehicles"
+      },
+      "cars": {
+        "name": "Cars"
+      },
+      "trucks": {
+        "name": "Trucks"
+      },
+      "buses": {
+        "name": "Buses"
+      },
+      "motorcycles": {
+        "name": "Motorcycles"
+      },
+      "bicycles": {
+        "name": "Bicycles"
+      },
+      "vans": {
+        "name": "Vans"
+      },
+      "persons": {
+        "name": "Persons"
+      }
     }
   }
 }

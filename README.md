@@ -12,7 +12,8 @@ Images can come from a local file or from any Home Assistant camera entity.
 - Total vehicle count sensor with detailed attributes
 - Individual sensors for cars, trucks, buses, motorcycles, bicycles, vans and persons
 - Image source: local file or camera entity
-- Configurable scan interval and confidence threshold (also changeable later via **Configure**)
+- Configurable scan interval and confidence threshold
+- Image source, file path and camera can be changed after setup via **Configure**
 - UI-based setup (config flow)
 
 ## Requirements
@@ -55,6 +56,12 @@ Go to **Settings → Devices & services → Add integration** and search for
 | Confidence threshold | Minimum confidence (0.1–1.0, default 0.5) |
 
 > Every update performs one Azure API call. Choose a scan interval that fits your Azure pricing tier.
+
+### Changing settings later
+
+Open **Settings → Devices & services → Azure AI Vision Vehicle Counter → Configure** to change the
+image source, image file path, camera entity, scan interval or confidence threshold. The integration
+reloads automatically after saving.
 
 ## Sensors
 

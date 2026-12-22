@@ -125,13 +125,44 @@ class AzureVehicleCounterOptionsFlow(OptionsFlow):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Manage the options."""
-        if user_input is not None:
-            user_input[CONF_SCAN_INTERVAL] = int(user_input[CONF_SCAN_INTERVAL])
-            return self.async_create_entry(data=user_input)
-
+        errors: dict[str, str] = {}
         current = {**self.config_entry.data, **self.config_entry.options}
+
+        if user_input is not None:
+            source_type = user_input[CONF_IMAGE_SOURCE_TYPE]
+            if source_type == SOURCE_FILE and not user_input.get(CONF_IMAGE_FILE_PATH):
+                errors[CONF_IMAGE_FILE_PATH] = "file_path_required"
+            elif source_type == SOURCE_CAMERA and not user_input.get(CONF_CAMERA_ENTITY):
+                errors[CONF_CAMERA_ENTITY] = "camera_entity_required"
+            else:
+                user_input[CONF_SCAN_INTERVAL] = int(user_input[CONF_SCAN_INTERVAL])
+                # Explicitly store cleared optional fields so they override entry.data
+                user_input.setdefault(CONF_IMAGE_FILE_PATH, None)
+                user_input.setdefault(CONF_CAMERA_ENTITY, None)
+                return self.async_create_entry(data=user_input)
+            current = {**current, **user_input}
+
         schema = vol.Schema(
             {
+                vol.Required(
+                    CONF_IMAGE_SOURCE_TYPE,
+                    default=current.get(CONF_IMAGE_SOURCE_TYPE, SOURCE_FILE),
+                ): selector.SelectSelector(
+                    selector.SelectSelectorConfig(
+                        options=[SOURCE_FILE, SOURCE_CAMERA],
+                        translation_key=CONF_IMAGE_SOURCE_TYPE,
+                    )
+                ),
+                vol.Optional(
+                    CONF_IMAGE_FILE_PATH,
+                    description={"suggested_value": current.get(CONF_IMAGE_FILE_PATH)},
+                ): str,
+                vol.Optional(
+                    CONF_CAMERA_ENTITY,
+                    description={"suggested_value": current.get(CONF_CAMERA_ENTITY)},
+                ): selector.EntitySelector(
+                    selector.EntitySelectorConfig(domain="camera")
+                ),
                 vol.Required(
                     CONF_SCAN_INTERVAL,
                     default=current.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
@@ -144,4 +175,4 @@ class AzureVehicleCounterOptionsFlow(OptionsFlow):
                 ): CONFIDENCE_SELECTOR,
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
