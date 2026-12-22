@@ -15,7 +15,7 @@
           "confidence_threshold": "Confidence threshold"
         },
         "data_description": {
-          "azure_endpoint": "For example https://your-resource-name.cognitiveservices.azure.com",
+          "azure_endpoint": "The endpoint URL of your Azure AI Vision resource.",
           "image_file_path": "Required when the image source is a file, e.g. /config/www/snapshot.jpg",
           "camera_entity": "Required when the image source is a camera entity"
         }
